@@ -38,6 +38,7 @@ def train_model(model, x_train, y_train):
         epochs=30,
         batch_size=128,
         validation_split=1/12,
+        verbose=0,
         callbacks=[
             keras.callbacks.EarlyStopping(
                 monitor="val_loss",
