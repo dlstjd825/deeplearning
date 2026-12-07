@@ -20,21 +20,17 @@ LeNet-5는 손글씨 숫자 인식을 목적으로 개발된 초기 합성곱 �
 - 모델의 구조적 변화가 연산 효율에 미치는 영향을 분석한다.
 
 ## 3. 모델 아키텍쳐
-### 3.1. Original LeNet-5
-Model: "modern_lenet"
-┏━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓<br>
-┃ Layer (type)     ┃ Output Shape     ┃   Param # ┃<br>
-┡━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩<br>
-│ input_layer      │ (None, 32, 32, 1)│         0 │<br>
-│ conv2d           │ (None, 28, 28, 6)│       156 │<br>
-│ max_pooling2d    │ (None, 14, 14, 6)│         0 │<br>
-│ conv2d_1         │ (None, 10, 10,16)│     2,416 │<br>
-│ max_pooling2d_1  │ (None, 5, 5, 16) │         0 │<br>
-│ conv2d_2         │ (None, 1, 1, 120)│    48,120 │<br>
-│ flatten          │ (None, 120)      │         0 │<br>
-│ dense            │ (None, 84)       │    10,164 │<br>
-│ dense_1          │ (None, 10)       │       850 │<br>
-└──────────────────┴──────────────────┴───────────┘<br>
- Total params: 61,706<br>
- Trainable params: 61,706<br>
- Non-trainable params: 0<br>
+
+### 3.1. Original 및 Modern LeNet-5 아키텍쳐
+| Original LeNet-5 | Modern LeNet-5 |
+| :---: | :---: |
+| ![](img/original_architecture.png) | ![](img/modern_architecture.png) |
+
+### 3.2. 두 모델의 차이
+| Component | Original | Modern |
+| :--- | :--- | :--- |
+| Activation | Scaled Tanh | ReLU |
+| Pooling | Trainable Subsampling | Max Pooling |
+| C3 Connectivity | Partial | Full |
+| Classifier | Euclidean RBF | Dense |
+| Parameters | 60,000 | 61,706 |
