@@ -1,0 +1,2 @@
+parameters,total_epochs,best_epoch,best_val_loss,best_val_accuracy,test_loss,test_accuracy,training_time,time_per_epoch
+60000,13,8,0.07722575217485428,0.9811999797821045,0.08186482638120651,0.9786999821662903,60.00084372900005,4.615449517615389
