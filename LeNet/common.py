@@ -126,19 +126,31 @@ def save_results(model, history, metrics, model_name):
     )
 
 
-def save_to_drive(folder_name="LeNet"):
+def save_to_drive(model_name):
     from google.colab import drive
 
-    # Google Drive가 연결되지 않은 경우 마운트
     if not os.path.isdir("/content/drive/MyDrive"):
         drive.mount("/content/drive")
 
-    # 저장 경로 생성
-    drive_path = f"/content/drive/MyDrive/{folder_name}"
-    os.makedirs(drive_path, exist_ok=True)
+    drive_path = f"/content/drive/MyDrive/LeNet/{model_name}"
 
-    # 가중치 및 실험 결과 복사
-    shutil.copytree("weights", f"{drive_path}/weights", dirs_exist_ok=True)
-    shutil.copytree("results", f"{drive_path}/results", dirs_exist_ok=True)
+    os.makedirs(f"{drive_path}/weights", exist_ok=True)
+    os.makedirs(f"{drive_path}/results", exist_ok=True)
+
+    # 해당 모델의 결과만 복사
+    shutil.copy2(
+        f"weights/{model_name}.weights.h5",
+        f"{drive_path}/weights/"
+    )
+
+    shutil.copy2(
+        f"results/{model_name}_history.csv",
+        f"{drive_path}/results/"
+    )
+
+    shutil.copy2(
+        f"results/{model_name}_metrics.csv",
+        f"{drive_path}/results/"
+    )
 
     print(f"Google Drive 저장 완료: {drive_path}")
