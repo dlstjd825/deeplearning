@@ -191,34 +191,6 @@ feature map 15는 6개 연결 -> 커널 수: $6$개<br>
 
 ## 7. Experiments (실험)
 
-### 7.1 학습 설정
-
-| Hyperparameter | Value |
-|---|---|
-| Optimizer | - |
-| Learning Rate | - |
-| Batch Size | - |
-| Epochs | - |
-| Loss Function | - |
-
-### 7.2 학습 결과
-
-| Metric | Train | Validation | Test |
-|---|---|---|---|
-| Accuracy | - | - | - |
-| Loss | - | - | - |
-
-### 7.3 비교 실험
-
-| 실험 조건 | Accuracy | Loss |
-|---|---|---|
-| Baseline | - | - |
-| Experiment 1 | - | - |
-| Experiment 2 | - | - |
-
-### 7.4 결과 분석
-
-실험 결과와 성능 차이가 발생한 원인을 분석한다.
 
 ## 8. Advantages & Limitations (장점 및 한계)
 
