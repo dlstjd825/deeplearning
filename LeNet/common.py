@@ -5,6 +5,7 @@ import numpy as np
 import time
 import os
 import pandas as pd
+import shutil
 
 
 def load_data():
@@ -123,3 +124,21 @@ def save_results(model, history, metrics, model_name):
     pd.DataFrame([metrics]).to_csv(
         f"results/{model_name}_metrics.csv", index=False
     )
+
+
+def save_to_drive(folder_name="LeNet"):
+    from google.colab import drive
+
+    # Google Drive가 연결되지 않은 경우 마운트
+    if not os.path.isdir("/content/drive/MyDrive"):
+        drive.mount("/content/drive")
+
+    # 저장 경로 생성
+    drive_path = f"/content/drive/MyDrive/{folder_name}"
+    os.makedirs(drive_path, exist_ok=True)
+
+    # 가중치 및 실험 결과 복사
+    shutil.copytree("weights", f"{drive_path}/weights", dirs_exist_ok=True)
+    shutil.copytree("results", f"{drive_path}/results", dirs_exist_ok=True)
+
+    print(f"Google Drive 저장 완료: {drive_path}")
